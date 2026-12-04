@@ -5,7 +5,7 @@ website: https://mealie.io/
 donation: https://github.com/sponsors/danbishop
 source-code: https://github.com/mealie-recipes/mealie
 issues: https://github.com/danbishop/mealie/issues
-# contact: d@nbishop.uk
+contact: https://mealie.io/
 base: core26
 platforms:
   amd64:
