@@ -114,12 +114,17 @@ parts:
       export PYTHONDONTWRITEBYTECODE=1
       export PIP_NO_CACHE_DIR=off
       export UV_FROZEN=1
-      export APP_VERSION=3.29.0
+
+      # Set Version
+      VERSION=$(git describe --tags --abbrev=0)
+      export APP_VERSION="$VERSION"
+
+      # Overwrite the hardcoded "develop" version before building/installing
+      sed -i "s/__version__ = .*/__version__ = \"${VERSION}\"/" mealie/__init__.py
 
       # Allow NLTK to work behind proxy
       export NLTK_ALLOW_PROXIED_URLOPEN=1      
       # Install local dependencies
-      # pip install --break-system-packages .
       
       # Build the part
       python3 -m pip install uv --break-system-packages
@@ -132,7 +137,7 @@ parts:
       && echo " \\" >> requirements.txt \
       && pip hash dist/mealie-${MEALIE_VERSION}.tar.gz | tail -n1 >> dist/requirements.txt
 
-      pip install --break-system-packages dist/mealie-*.whl
+      #pip install --break-system-packages dist/mealie-*.whl
       craftctl default
 
       # install nltk data for the ingredient parser
@@ -148,6 +153,10 @@ parts:
       # Launch Script
       cat <<EOF > $CRAFT_PART_INSTALL/bin/run.sh
       #!/bin/bash
+      # Load version number into environment variable
+      if [ -f "\$SNAP/version.env" ]; then
+        . "\$SNAP/version.env"
+      fi
       # Source the file created by the configure hook if it exists
       if [ -f "\$SNAP_COMMON/config.env" ]; then
         . "\$SNAP_COMMON/config.env"
