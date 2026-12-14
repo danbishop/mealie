@@ -122,6 +122,11 @@ parts:
       # Overwrite the hardcoded "develop" version before building/installing
       sed -i "s/__version__ = .*/__version__ = \"${VERSION}\"/" mealie/__init__.py
 
+      # Set build
+      COMMIT_HASH=$(git rev-parse HEAD)
+      mkdir -p "$CRAFT_PART_INSTALL"
+      echo "export GIT_COMMIT_HASH=\"${COMMIT_HASH}\"" > "$CRAFT_PART_INSTALL/version.env"
+
       # Allow NLTK to work behind proxy
       export NLTK_ALLOW_PROXIED_URLOPEN=1      
       # Install local dependencies
