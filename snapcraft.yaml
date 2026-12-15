@@ -109,6 +109,9 @@ parts:
       - python3-venv
       - python3-pip
       - python3-dev
+      - libopus-dev
+      - libpulse-dev
+      - libasound2-dev
     override-build: |
       export PYTHONUNBUFFERED=1
       export PYTHONDONTWRITEBYTECODE=1
